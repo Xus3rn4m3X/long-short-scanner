@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Long/Short Scanner</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #121821;
+      --surface-2: #17202c;
+      --border: #243041;
+      --text: #e6edf5;
+      --muted: #8fa0b5;
+      --long: #10b981;
+      --long-soft: rgba(16, 185, 129, 0.14);
+      --long-border: rgba(16, 185, 129, 0.35);
+      --short: #ef4444;
+      --short-soft: rgba(239, 68, 68, 0.14);
+      --short-border: rgba(239, 68, 68, 0.35);
+      --accent: #38bdf8;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      display: inline-flex;
+      gap: 4px;
+    }
+    .brand-dot span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .brand-dot .g { background: var(--long); box-shadow: 0 0 8px var(--long); }
+    .brand-dot .r { background: var(--short); box-shadow: 0 0 8px var(--short); }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--long);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { background: var(--surface-2); border-color: #3a4c66; }
+    button.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="search"] {
+      font: inherit;
+      font-size: 0.88rem;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 190px;
+      outline: none;
+    }
+    input[type="search"]:focus { border-color: var(--accent); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-value { font-size: 1.4rem; font-weight: 700; margin-top: 2px; }
+    .stat-value.long { color: var(--long); }
+    .stat-value.short { color: var(--short); }
+
+    section.scanner-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    section.long-panel { border-top: 3px solid var(--long); }
+    section.short-panel { border-top: 3px solid var(--short); }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .long-panel .panel-header { background: linear-gradient(90deg, var(--long-soft), transparent 60%); }
+    .short-panel .panel-header { background: linear-gradient(90deg, var(--short-soft), transparent 60%); }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .long-panel .panel-title { color: var(--long); }
+    .short-panel .panel-title { color: var(--short); }
+
+    .count-badge {
+      font-size: 0.78rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .long-panel .count-badge { background: var(--long-soft); border: 1px solid var(--long-border); color: var(--long); }
+    .short-panel .count-badge { background: var(--short-soft); border: 1px solid var(--short-border); color: var(--short); }
+
+    .panel-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 860px;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.015);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(36, 48, 65, 0.65);
+      font-size: 0.88rem;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-2); }
+
+    .sym-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sym-link {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .sym-link:hover { color: var(--accent); text-decoration: underline; }
+
+    .fresh-tag {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .pos { color: var(--long); }
+    .neg { color: var(--short); }
+    .muted { color: var(--muted); }
+
+    .retrace-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .retrace-bar {
+      position: relative;
+      width: 72px;
+      height: 7px;
+      border-radius: 999px;
+      background: #1f2a3a;
+      overflow: hidden;
+    }
+    .retrace-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-radius: 999px;
+    }
+    .long-panel .retrace-fill { background: var(--long); }
+    .short-panel .retrace-fill { background: var(--short); }
+
+    .spark {
+      display: block;
+      width: 170px;
+      height: 52px;
+      background: rgba(11, 15, 20, 0.65);
+      border: 1px solid rgba(36, 48, 65, 0.7);
+      border-radius: 8px;
+    }
+
+    .empty-state {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .error-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--short-soft);
+      border: 1px solid var(--short-border);
+      color: #fecaca;
+      font-size: 0.88rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>
+          <span class="brand-dot" aria-hidden="true"><span class="g"></span><span class="r"></span></span>
+          Long/Short Scanner
+        </h1>
+        <p class="subtitle">Consolidation breakout/breakdown pullback scanner &mdash; Longs on top, Shorts below</p>
+      </div>
+      <div class="status-bar">
+        <span class="pill"><span class="pulse"></span> <span id="last-updated">Loading scan data...</span></span>
+        <span class="pill" id="countdown-pill">Next refresh: 10:00</span>
+        <button id="refresh-btn" type="button">Refresh Now</button>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner"></div>
+
+    <div class="controls">
+      <div class="control-group" id="tf-buttons">
+        <button type="button" data-tf="15m" class="active">15 Min</button>
+        <button type="button" data-tf="1h">1 Hour</button>
+        <button type="button" data-tf="1d">Daily</button>
+      </div>
+      <div class="control-group">
+        <button type="button" id="fresh-toggle">Show: All in Circle Zone</button>
+        <input type="search" id="search-input" placeholder="Filter ticker (e.g. NVDA)" />
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Long Setups</div>
+        <div class="stat-value long" id="stat-longs">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Short Setups</div>
+        <div class="stat-value short" id="stat-shorts">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Fresh Entries</div>
+        <div class="stat-value" id="stat-fresh">-</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Tickers Scanned</div>
+        <div class="stat-value" id="stat-scanned">-</div>
+      </div>
+    </div>
+
+    <!-- LONG SETUPS (TOP) -->
+    <section class="scanner-panel long-panel" aria-labelledby="long-heading">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="long-heading">
+            &#9650; LONG Setups
+            <span class="count-badge" id="long-count">0</span>
+          </h2>
+          <div class="panel-desc">Tight base &rarr; breakout above resistance &rarr; pullback circle (35%&ndash;80% retrace, holding above box top)</div>
+        </div>
+      </div>
+      <div class="table-wrap" id="long-body">
+        <div class="empty-state">Loading long setups&hellip;</div>
+      </div>
+    </section>
+
+    <!-- SHORT SETUPS (BOTTOM) -->
+    <section class="scanner-panel short-panel" aria-labelledby="short-heading">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="short-heading">
+            &#9660; SHORT Setups
+            <span class="count-badge" id="short-count">0</span>
+          </h2>
+          <div class="panel-desc">Tight base &rarr; breakdown below support &rarr; bounce circle (35%&ndash;80% retrace, holding below box bottom)</div>
+        </div>
+      </div>
+      <div class="table-wrap" id="short-body">
+        <div class="empty-state">Loading short setups&hellip;</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        Auto-scans every <strong>10 min</strong> via GitHub Actions during US market hours (Yahoo Finance data). Not financial advice.
+      </div>
+      <div>
+        <span id="config-summary"></span> &middot;
+        <a id="repo-link" href="./watchlist.txt" target="_blank" rel="noopener">Watchlist</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const REFRESH_MS = 10 * 60 * 1000;
+    let scanData = null;
+    let activeTf = "15m";
+    let freshOnly = false;
+    let nextRefreshAt = Date.now() + REFRESH_MS;
+
+    const fmtPrice = (v) => (v == null || Number.isNaN(v)) ? "-" : `$${Number(v).toFixed(2)}`;
+    const fmtPct = (v, signed = true) => {
+      if (v == null || Number.isNaN(v)) return "-";
+      const n = Number(v);
+      return `${signed && n > 0 ? "+" : ""}${n.toFixed(2)}%`;
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function buildSparklineSvg(chart) {
+      if (!chart || !Array.isArray(chart.closes) || chart.closes.length < 2) {
+        return `<span class="muted">-</span>`;
+      }
+      const W = 170, H = 52, padX = 7, padY = 6;
+      const isLong = chart.side === "long";
+      const color = isLong ? "#10b981" : "#ef4444";
+      const boxFill = isLong ? "rgba(16,185,129,0.12)" : "rgba(239,68,68,0.12)";
+
+      const allVals = [...chart.closes, chart.boxHigh, chart.boxLow, chart.extreme];
+      const minV = Math.min(...allVals);
+      const maxV = Math.max(...allVals);
+      const span = (maxV - minV) || 1;
+      const n = chart.closes.length;
+
+      const x = (i) => padX + (i / Math.max(1, n - 1)) * (W - padX * 2);
+      const y = (v) => padY + (1 - (v - minV) / span) * (H - padY * 2);
+
+      const boxX1 = x(Math.max(0, chart.boxStart));
+      const boxX2 = x(Math.max(0, chart.boxEnd));
+      const boxTopY = y(chart.boxHigh);
+      const boxBotY = y(chart.boxLow);
+      const edgeY = isLong ? boxTopY : boxBotY;
+
+      const pts = chart.closes.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+      const sigX = x(chart.signalIdx);
+      const sigY = y(chart.closes[chart.signalIdx]);
+      const extX = x(Math.min(n - 1, Math.max(0, chart.extremeIdx)));
+      const extY = y(chart.extreme);
+
+      return `
+        <svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${escapeHtml(chart.side)} pattern">
+          <rect x="${boxX1.toFixed(1)}" y="${boxTopY.toFixed(1)}"
+                width="${Math.max(2, boxX2 - boxX1).toFixed(1)}"
+                height="${Math.max(2, boxBotY - boxTopY).toFixed(1)}"
+                fill="${boxFill}" stroke="rgba(143,160,181,0.35)" stroke-width="0.7" />
+          <line x1="${boxX1.toFixed(1)}" y1="${edgeY.toFixed(1)}"
+                x2="${(W - padX).toFixed(1)}" y2="${edgeY.toFixed(1)}"
+                stroke="${color}" stroke-opacity="0.55" stroke-dasharray="3 2" stroke-width="1" />
+          <polyline points="${pts}" fill="none" stroke="#dbeafe" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" />
+          <circle cx="${extX.toFixed(1)}" cy="${extY.toFixed(1)}" r="2" fill="#94a3b8" />
+          <circle cx="${sigX.toFixed(1)}" cy="${sigY.toFixed(1)}" r="5.2" fill="none" stroke="${color}" stroke-width="1.6" />
+          <circle cx="${sigX.toFixed(1)}" cy="${sigY.toFixed(1)}" r="2.2" fill="${color}" />
+        </svg>
+      `;
+    }
+
+    function renderTable(containerEl, rows, side) {
+      if (!rows.length) {
+        const msg = freshOnly
+          ? `No fresh ${side.toUpperCase()} circle entries on this bar. Switch to "All in Circle Zone" or another timeframe.`
+          : `No active ${side.toUpperCase()} setups in the pullback zone on this timeframe right now.`;
+        containerEl.innerHTML = `<div class="empty-state">${msg}</div>`;
+        return;
+      }
+
+      const isLong = side === "long";
+      const edgeLabel = isLong ? "Box Top" : "Box Bottom";
+      const extLabel = isLong ? "Peak" : "Trough";
+      const tvInterval = activeTf === "1d" ? "D" : activeTf === "1h" ? "60" : "15";
+
+      const trs = rows.map((r) => {
+        const chgClass = r.barChangePct >= 0 ? "pos" : "neg";
+        const tvUrl = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(r.symbol)}&interval=${tvInterval}`;
+        const retraceW = Math.min(100, Math.max(0, Number(r.retracePct || 0)));
+        return `
+          <tr>
+            <td>
+              <div class="sym-cell">
+                <a class="sym-link" href="${tvUrl}" target="_blank" rel="noopener">${escapeHtml(r.symbol)}</a>
+                ${r.fresh ? `<span class="fresh-tag">FRESH</span>` : ""}
+              </div>
+            </td>
+            <td>${buildSparklineSvg(r.chart)}</td>
+            <td>
+              <strong>${fmtPrice(r.price)}</strong>
+              <div class="${chgClass}" style="font-size:0.75rem">${fmtPct(r.barChangePct)}</div>
+            </td>
+            <td>
+              <div class="retrace-wrap">
+                <div class="retrace-bar"><div class="retrace-fill" style="width:${retraceW}%"></div></div>
+                <strong>${Number(r.retracePct).toFixed(1)}%</strong>
+              </div>
+            </td>
+            <td>${fmtPrice(r.boxEdge)}</td>
+            <td>${fmtPrice(r.extreme)}</td>
+            <td>${Number(r.moveATR).toFixed(2)} ATR</td>
+            <td>${fmtPct(r.distEdgePct)}</td>
+            <td>${r.barsSinceBreak}</td>
+            <td class="muted" style="font-size:0.8rem">${escapeHtml(r.barTime)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      containerEl.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Pattern (Circle = Trigger)</th>
+              <th>Price</th>
+              <th>Retrace %</th>
+              <th>${edgeLabel}</th>
+              <th>${extLabel}</th>
+              <th>Move Size</th>
+              <th>vs ${edgeLabel}</th>
+              <th>Bars</th>
+              <th>Last Bar</th>
+            </tr>
+          </thead>
+          <tbody>${trs}</tbody>
+        </table>
+      `;
+    }
+
+    function filterRows(rows) {
+      const q = document.getElementById("search-input").value.trim().toUpperCase();
+      return (rows || []).filter((r) => {
+        if (freshOnly && !r.fresh) return false;
+        if (q && !r.symbol.toUpperCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function render() {
+      if (!scanData || !scanData.timeframes) return;
+      const tf = scanData.timeframes[activeTf] || scanData.timeframes[scanData.defaultTimeframe] || Object.values(scanData.timeframes)[0];
+      if (!tf) return;
+
+      const longs = filterRows(tf.longs);
+      const shorts = filterRows(tf.shorts);
+      const freshCount = [...longs, ...shorts].filter((r) => r.fresh).length;
+
+      document.getElementById("stat-longs").textContent = longs.length;
+      document.getElementById("stat-shorts").textContent = shorts.length;
+      document.getElementById("stat-fresh").textContent = freshCount;
+      document.getElementById("stat-scanned").textContent = tf.scanned ?? 0;
+      document.getElementById("long-count").textContent = longs.length;
+      document.getElementById("short-count").textContent = shorts.length;
+
+      renderTable(document.getElementById("long-body"), longs, "long");
+      renderTable(document.getElementById("short-body"), shorts, "short");
+
+      const updated = scanData.updatedAt ? new Date(scanData.updatedAt) : null;
+      if (updated && !Number.isNaN(updated.getTime())) {
+        const localStr = updated.toLocaleString([], {
+          month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+        });
+        document.getElementById("last-updated").textContent = `Updated: ${localStr}`;
+      }
+
+      const cfg = scanData.config;
+      if (cfg) {
+        document.getElementById("config-summary").textContent =
+          `Base: ${cfg.consolidation_bars} bars <= ${cfg.max_range_atr} ATR | Breakout >= ${cfg.min_breakout_atr} ATR | Circle: ${cfg.min_retrace_pct}%-${cfg.max_retrace_pct}%`;
+      }
+    }
+
+    async function loadData() {
+      const banner = document.getElementById("error-banner");
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        scanData = await res.json();
+        banner.style.display = "none";
+        if (scanData.defaultTimeframe && !scanData.timeframes[activeTf]) {
+          activeTf = scanData.defaultTimeframe;
+        }
+        render();
+      } catch (err) {
+        banner.style.display = "block";
+        banner.textContent = `Could not load data.json yet (${err.message}). If the first GitHub Actions scan is still running, refresh in a minute.`;
+      } finally {
+        nextRefreshAt = Date.now() + REFRESH_MS;
+      }
+    }
+
+    function updateCountdown() {
+      const remaining = Math.max(0, Math.floor((nextRefreshAt - Date.now()) / 1000));
+      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      document.getElementById("countdown-pill").textContent = `Next refresh: ${m}:${s}`;
+    }
+
+    document.getElementById("tf-buttons").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-tf]");
+      if (!btn) return;
+      activeTf = btn.dataset.tf;
+      document.querySelectorAll("#tf-buttons button").forEach((b) => b.classList.toggle("active", b === btn));
+      render();
+    });
+
+    document.getElementById("fresh-toggle").addEventListener("click", (e) => {
+      freshOnly = !freshOnly;
+      e.target.classList.toggle("active", freshOnly);
+      e.target.textContent = freshOnly ? "Show: Fresh Entry Only" : "Show: All in Circle Zone";
+      render();
+    });
+
+    document.getElementById("search-input").addEventListener("input", render);
+    document.getElementById("refresh-btn").addEventListener("click", loadData);
+
+    loadData();
+    setInterval(loadData, REFRESH_MS);
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
