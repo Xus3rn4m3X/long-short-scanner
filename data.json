@@ -1,6 +1,6 @@
 {
   "title": "Long/Short Scanner",
-  "updatedAt": "2026-12-24T21:40:18Z",
+  "updatedAt": "2026-12-24T22:22:52Z",
   "refreshMinutes": 10,
   "watchlistCount": 120,
   "config": {
@@ -4536,7 +4536,7 @@
           "retracePct": 43.8,
           "distEdgePct": 6.81,
           "barsSinceBreak": 6,
-          "volume": 9146054,
+          "volume": 9224696,
           "barTime": "2026-12-24",
           "chart": {
             "closes": [
@@ -4627,7 +4627,7 @@
           "retracePct": 70.9,
           "distEdgePct": 2.57,
           "barsSinceBreak": 3,
-          "volume": 17482214,
+          "volume": 17539448,
           "barTime": "2026-12-24",
           "chart": {
             "closes": [
@@ -4711,7 +4711,7 @@
           "retracePct": 63.1,
           "distEdgePct": -2.77,
           "barsSinceBreak": 7,
-          "volume": 12209198,
+          "volume": 12224414,
           "barTime": "2026-12-24",
           "chart": {
             "closes": [
@@ -4805,7 +4805,7 @@
           "retracePct": 61.8,
           "distEdgePct": -1.85,
           "barsSinceBreak": 10,
-          "volume": 1492039,
+          "volume": 1496921,
           "barTime": "2026-12-24",
           "chart": {
             "closes": [
@@ -4908,7 +4908,7 @@
           "retracePct": 77.4,
           "distEdgePct": -2.56,
           "barsSinceBreak": 12,
-          "volume": 6615951,
+          "volume": 6633220,
           "barTime": "2026-12-24",
           "chart": {
             "closes": [
@@ -5017,7 +5017,7 @@
           "retracePct": 77.9,
           "distEdgePct": -1.91,
           "barsSinceBreak": 11,
-          "volume": 2125787,
+          "volume": 2193980,
           "barTime": "2026-12-24",
           "chart": {
             "closes": [
@@ -5123,7 +5123,7 @@
           "retracePct": 49.2,
           "distEdgePct": -8.92,
           "barsSinceBreak": 25,
-          "volume": 2047356,
+          "volume": 2049338,
           "barTime": "2026-12-24",
           "chart": {
             "closes": [
@@ -5271,7 +5271,7 @@
           "retracePct": 46.1,
           "distEdgePct": -3.55,
           "barsSinceBreak": 8,
-          "volume": 744455,
+          "volume": 744976,
           "barTime": "2026-12-24",
           "chart": {
             "closes": [
