@@ -1,6 +1,6 @@
 {
   "title": "Long/Short Scanner",
-  "updatedAt": "2026-12-31T21:59:38Z",
+  "updatedAt": "2027-01-01T13:48:05Z",
   "refreshMinutes": 10,
   "watchlistCount": 120,
   "config": {
@@ -123,7 +123,7 @@
           "retracePct": 59.3,
           "distEdgePct": 0.31,
           "barsSinceBreak": 7,
-          "volume": 540255,
+          "volume": 540215,
           "barTime": "2026-12-31 15:45 ET",
           "chart": {
             "closes": [
@@ -302,7 +302,7 @@
           "retracePct": 37.2,
           "distEdgePct": 0.87,
           "barsSinceBreak": 10,
-          "volume": 254465,
+          "volume": 254445,
           "barTime": "2026-12-31 15:45 ET",
           "chart": {
             "closes": [
@@ -1229,7 +1229,7 @@
           "retracePct": 48.8,
           "distEdgePct": -1.21,
           "barsSinceBreak": 25,
-          "volume": 1012181,
+          "volume": 1012154,
           "barTime": "2026-12-31 15:45 ET",
           "chart": {
             "closes": [
@@ -2676,7 +2676,7 @@
           "retracePct": 71.9,
           "distEdgePct": -0.6,
           "barsSinceBreak": 25,
-          "volume": 1736444,
+          "volume": 1736439,
           "barTime": "2026-12-31 15:45 ET",
           "chart": {
             "closes": [
@@ -2824,7 +2824,7 @@
           "retracePct": 57.4,
           "distEdgePct": -0.74,
           "barsSinceBreak": 25,
-          "volume": 738380,
+          "volume": 738356,
           "barTime": "2026-12-31 15:45 ET",
           "chart": {
             "closes": [
@@ -2972,7 +2972,7 @@
           "retracePct": 56.9,
           "distEdgePct": -0.91,
           "barsSinceBreak": 21,
-          "volume": 482292,
+          "volume": 482267,
           "barTime": "2026-12-31 15:45 ET",
           "chart": {
             "closes": [
@@ -3404,7 +3404,7 @@
           "retracePct": 54.6,
           "distEdgePct": -1.33,
           "barsSinceBreak": 25,
-          "volume": 667047,
+          "volume": 666816,
           "barTime": "2026-12-31 15:45 ET",
           "chart": {
             "closes": [
@@ -4702,7 +4702,7 @@
           "retracePct": 67.0,
           "distEdgePct": -0.66,
           "barsSinceBreak": 6,
-          "volume": 2809982,
+          "volume": 2808790,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -4884,7 +4884,7 @@
           "retracePct": 58.6,
           "distEdgePct": -0.82,
           "barsSinceBreak": 17,
-          "volume": 331292,
+          "volume": 331281,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5008,7 +5008,7 @@
           "retracePct": 46.1,
           "distEdgePct": -0.61,
           "barsSinceBreak": 12,
-          "volume": 504197,
+          "volume": 504158,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5117,7 +5117,7 @@
           "retracePct": 39.9,
           "distEdgePct": -1.62,
           "barsSinceBreak": 10,
-          "volume": 604629,
+          "volume": 604230,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5220,7 +5220,7 @@
           "retracePct": 37.1,
           "distEdgePct": -2.3,
           "barsSinceBreak": 13,
-          "volume": 2206019,
+          "volume": 2205779,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5332,7 +5332,7 @@
           "retracePct": 35.2,
           "distEdgePct": -1.25,
           "barsSinceBreak": 13,
-          "volume": 3229824,
+          "volume": 3229727,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5444,7 +5444,7 @@
           "retracePct": 63.6,
           "distEdgePct": -0.42,
           "barsSinceBreak": 6,
-          "volume": 1000351,
+          "volume": 1000338,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5535,7 +5535,7 @@
           "retracePct": 71.9,
           "distEdgePct": -0.6,
           "barsSinceBreak": 6,
-          "volume": 2197108,
+          "volume": 2197067,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5626,7 +5626,7 @@
           "retracePct": 54.6,
           "distEdgePct": -1.33,
           "barsSinceBreak": 6,
-          "volume": 838417,
+          "volume": 838186,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5717,7 +5717,7 @@
           "retracePct": 75.6,
           "distEdgePct": -0.43,
           "barsSinceBreak": 6,
-          "volume": 662840,
+          "volume": 662821,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -5911,7 +5911,7 @@
           "retracePct": 48.8,
           "distEdgePct": -1.21,
           "barsSinceBreak": 6,
-          "volume": 1191531,
+          "volume": 1191308,
           "barTime": "2026-12-31 15:30 ET",
           "chart": {
             "closes": [
@@ -6814,7 +6814,7 @@
           "retracePct": 45.3,
           "distEdgePct": 5.5,
           "barsSinceBreak": 7,
-          "volume": 2393126,
+          "volume": 2423300,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -6908,7 +6908,7 @@
           "retracePct": 35.2,
           "distEdgePct": 6.53,
           "barsSinceBreak": 8,
-          "volume": 2888443,
+          "volume": 2894500,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -6955,7 +6955,7 @@
               503.285,
               497.26,
               506.61,
-              495.5669
+              495.567
             ],
             "lows": [
               417.45,
@@ -6978,7 +6978,7 @@
               492.98,
               491.5,
               491.56,
-              481.4923
+              481.492
             ],
             "boxStart": 0,
             "boxEnd": 11,
@@ -7005,7 +7005,7 @@
           "retracePct": 43.7,
           "distEdgePct": 2.28,
           "barsSinceBreak": 6,
-          "volume": 25276873,
+          "volume": 25333600,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -7096,7 +7096,7 @@
           "retracePct": 66.8,
           "distEdgePct": 1.85,
           "barsSinceBreak": 8,
-          "volume": 4727713,
+          "volume": 4736800,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -7193,7 +7193,7 @@
           "retracePct": 72.1,
           "distEdgePct": 1.39,
           "barsSinceBreak": 7,
-          "volume": 30611290,
+          "volume": 30861500,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -7260,7 +7260,7 @@
               12.42,
               12.48,
               12.38,
-              12.2739
+              12.27
             ],
             "boxStart": 0,
             "boxEnd": 11,
@@ -7287,7 +7287,7 @@
           "retracePct": 79.8,
           "distEdgePct": 1.51,
           "barsSinceBreak": 9,
-          "volume": 13305201,
+          "volume": 14051700,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -7336,7 +7336,7 @@
               733.0,
               728.45,
               721.4,
-              705.0
+              705.05
             ],
             "lows": [
               631.3074,
@@ -7360,7 +7360,7 @@
               722.0,
               719.61,
               699.2,
-              693.2501
+              693.25
             ],
             "boxStart": 0,
             "boxEnd": 11,
@@ -7389,7 +7389,7 @@
           "retracePct": 58.1,
           "distEdgePct": -2.2,
           "barsSinceBreak": 11,
-          "volume": 1743690,
+          "volume": 1827600,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -7442,7 +7442,7 @@
               1353.25,
               1354.0,
               1361.86,
-              1345.2628
+              1345.26
             ],
             "lows": [
               1383.0,
@@ -7495,7 +7495,7 @@
           "retracePct": 56.5,
           "distEdgePct": -2.1,
           "barsSinceBreak": 14,
-          "volume": 4497178,
+          "volume": 4583700,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -7583,7 +7583,7 @@
               257.71,
               257.77,
               257.84,
-              256.03
+              256.02
             ],
             "boxStart": 0,
             "boxEnd": 11,
@@ -7610,7 +7610,7 @@
           "retracePct": 48.5,
           "distEdgePct": -3.86,
           "barsSinceBreak": 11,
-          "volume": 21316210,
+          "volume": 22337400,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
@@ -7663,7 +7663,7 @@
               26.83,
               26.77,
               26.83,
-              26.525
+              26.53
             ],
             "lows": [
               28.33,
@@ -7716,7 +7716,7 @@
           "retracePct": 39.5,
           "distEdgePct": -5.24,
           "barsSinceBreak": 15,
-          "volume": 3387351,
+          "volume": 3514500,
           "barTime": "2026-12-31",
           "chart": {
             "closes": [
